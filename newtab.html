@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f1">
+  <meta name="description" content="Organize abas, sessões e atalhos de estudo em uma nova guia. title= espaço de estudos">
+  <title>FlowNeo — Seu espaço de estudo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="newtab.js" defer></script>
+</head>
+<body class="dashboard" data-palette="mist">
+  <a class="skip-link" href="#main" title="Ir para o conteúdo">Ir para o conteúdo</a>
+  <div class="background" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true" title="FlowNeo">F</span><span>FlowNeo</span></div>
+      <div class="top-actions">
+        <span id="clock" class="clock"></span>
+        <a class="button button-ghost" href="tabs.html" title="Minhas abas">Minhas abas</a>
+        <button id="settings-button" class="button button-ghost" type="button" title="Personalizar">Personalizar</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="hero-overline " title="FLOWNEO PARA ESTUDANTES">FLOWNEO PARA ESTUDANTES</p>
+        <h1 id="hero-title">O que você<br><em>quer estudar?</em></h1>
+        <p class="hero-copy">Pesquise com o serviço que preferir. Seus atalhos e abas salvas ficam logo abaixo.</p>
+        <form id="search-form" class="search-form" role="search">
+          <label for="search-input" class="sr-only">O que você quer pesquisar?</label>
+          <input id="search-input" type="search" placeholder="Digite sua pesquisa" autocomplete="off" required>
+          <button class="button button-primary" type="submit">Pesquisar</button>
+        </form>
+        <fieldset id="search-providers" class="search-providers">
+          <legend>Pesquisar com</legend>
+          <label class="provider-option"><input type="radio" name="search-provider" value="google">Google</label>
+          <label class="provider-option"><input type="radio" name="search-provider" value="bing">Bing</label>
+          <label class="provider-option"><input type="radio" name="search-provider" value="duckduckgo">DuckDuckGo</label>
+          <label class="provider-option"><input type="radio" name="search-provider" value="brave">Brave Search</label>
+        </fieldset>
+        <div class="quick-search" aria-label="Destinos de busca rápida">
+          <p class="quick-search-title">Ou busque direto em</p>
+          <div class="quick-search-actions">
+            <button class="quick-search-button" data-quick-search="youtube" type="button"><span aria-hidden="true">▶</span>YouTube</button>
+            <button class="quick-search-button" data-quick-search="images" type="button"><span aria-hidden="true">▧</span>Imagens</button>
+            <button class="quick-search-button" data-quick-search="reddit" type="button"><span aria-hidden="true">r/</span>Reddit</button>
+          </div>
+          <p class="quick-search-hint">Sem texto, abre o site. Com texto, pesquisa nele.</p>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel shortcuts-panel" aria-labelledby="shortcuts-heading">
+          <div class="section-heading"><div><h2 id="shortcuts-heading">Atalhos</h2><p>Sites que você usa com frequência.</p></div><button id="add-shortcut" class="icon-button" type="button" aria-label="Adicionar atalho">+</button></div>
+          <div id="shortcuts-list" class="shortcuts-list"></div>
+          <p id="shortcuts-empty" class="empty-state" hidden>Adicione os sites que você mais usa para estudar.</p>
+        </section>
+
+        <section class="panel ai-panel" aria-labelledby="ai-heading">
+          <div class="section-heading"><div><h2 id="ai-heading">IAs para estudar</h2><p>Escolha até três serviços para abrir com um clique.</p></div><button id="add-ai" class="icon-button" type="button" aria-label="Adicionar IA">+</button></div>
+          <div id="ai-list" class="ai-list"></div>
+          <p id="ai-empty" class="empty-state" hidden>Adicione suas IAs preferidas.</p>
+          <p class="ai-note">Use o lápis para trocar uma IA. Alguns serviços pedem conta ou autorização de responsável.</p>
+        </section>
+
+        <section class="panel tabs-preview" aria-labelledby="tabs-preview-heading">
+          <div class="section-heading"><div><h2 id="tabs-preview-heading">Grupos de abas</h2><p>Organize os links em grupos e pastas.</p></div><span id="tab-session-count" class="count-pill">0 grupos</span></div>
+          <div class="tabs-preview-actions">
+            <button id="save-button" class="button button-primary" type="button">Salvar abas</button>
+            <a class="button button-ghost" href="tabs.html">Organizar abas</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer"><span>FlowNeo</span><span>Seus dados ficam neste Chrome.</span></footer>
+  </div>
+
+  <dialog id="save-dialog" class="modal">
+    <form id="save-form">
+      <div class="modal-top"><div><h2>Salvar abas abertas</h2></div><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <p>Salva sites de todas as janelas normais, inclusive abas fixadas. FlowNeo, páginas internas e janelas anônimas ficam de fora. Abas fixadas permanecem abertas ao salvar e fechar.</p>
+      <label for="session-name">Nome do grupo</label>
+      <input id="session-name" name="sessionName" type="text" maxlength="60" autocomplete="off" required>
+      <div class="modal-actions"><button id="save-keep" class="button button-secondary" type="button">Salvar sem fechar</button><button id="save-close" class="button button-primary" type="button">Salvar e fechar</button></div>
+      <p class="dialog-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="shortcut-dialog" class="modal">
+    <form id="shortcut-form">
+      <div class="modal-top"><div><h2 id="shortcut-dialog-title">Adicionar atalho</h2></div><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <label for="shortcut-title">Nome</label><input id="shortcut-title" type="text" maxlength="40" required autocomplete="off">
+      <label for="shortcut-url">Endereço do site</label><input id="shortcut-url" type="text" inputmode="url" placeholder="exemplo.com ou https://exemplo.com" required autocomplete="url" spellcheck="false">
+      <div class="modal-actions"><button class="button button-primary" type="submit">Salvar atalho</button></div>
+      <p class="dialog-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="modal settings-modal">
+    <div class="modal-top" title="Personalizar nova guia"><div><h2>Personalizar nova guia</h2></div><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+    <h3>Cores</h3>
+    <div class="palette-options" role="group" aria-label="Tema de cores">
+      <button class="palette-choice palette-mist" data-palette-choice="mist" type="button">Névoa</button>
+      <button class="palette-choice palette-ocean" data-palette-choice="ocean" type="button">Oceano</button>
+      <button class="palette-choice palette-dusk" data-palette-choice="dusk" type="button">Entardecer</button>
+    </div>
+    <h3>Imagem de fundo</h3>
+    <p>Escolha uma imagem deste computador. Ela ficará salva só neste Chrome.</p>
+    <input id="background-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <div class="settings-actions"><button id="choose-background" class="button button-secondary" type="button">Escolher imagem</button><button id="remove-background" class="button button-ghost" type="button">Remover imagem</button></div>
+    <h3>Cópia de segurança</h3>
+    <p>Exporte grupos, pastas, lixeira, atalhos, IAs e aparência em um arquivo JSON.</p>
+    <input id="import-input" type="file" accept="application/json,.json" hidden>
+    <div class="settings-actions"><button id="export-button" class="button button-secondary" type="button">Exportar dados</button><button id="import-button" class="button button-ghost" type="button">Importar dados</button></div>
+    <p class="dialog-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

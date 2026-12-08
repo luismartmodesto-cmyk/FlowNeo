@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title >FlowNeo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="popup.js" defer></script>
+</head>
+<body class="popup-page">
+  <div class="popup-content">
+    <div class="brand"><span class="brand-mark" aria-hidden="true" title="FlowNeo">F</span><span>FlowNeo</span></div>
+    <h1>Salvar abas abertas</h1>
+    <p>Crie um grupo com os sites de todas as janelas normais, inclusive abas fixadas. FlowNeo, páginas internas e janelas anônimas ficam de fora. Abas fixadas permanecem abertas ao salvar e fechar.</p>
+    <label for="popup-session-name" title="Nome do grupo">Nome do grupo</label>
+    <input id="popup-session-name" type="text" maxlength="60" required>
+    <div class="popup-buttons"><button id="popup-save-close" class="button button-primary" type="button" title="Salvar e fechar">Salvar e fechar</button><button id="popup-save-keep" class="button button-secondary" type="button" title="Salvar sem fechar">Salvar sem fechar</button></div>
+    <button id="open-home" class="text-button" type="button" title="Abrir painel de estudos">Abrir painel de estudos <span aria-hidden="true">↗</span></button>
+    <button id="open-dashboard" class="text-button" type="button" title="Organizar abas salvas">Organizar abas salvas <span aria-hidden="true">↗</span></button>
+    <div id="popup-status" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

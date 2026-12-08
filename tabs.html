@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171c19">
+  <meta name="description" content="Organize e restaure as abas salvas no FlowNeo." title="FlowNeo">
+  <title>Minhas abas — FlowNeo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tabs.css">
+  <script src="tabs.js" defer></script>
+</head>
+<body class="tabs-page">
+  <a class="skip-link" href="#tabs-main" title="Ir para os grupos">Ir para os grupos</a>
+  <div class="tabs-shell">
+    <aside class="tabs-sidebar" aria-label="Navegação das abas">
+      <a class="tabs-brand" href="newtab.html"><span class="brand-mark" aria-hidden="true" title="FlowNeo">F</span><span>FlowNeo</span></a>
+      <p class="tabs-sidebar-label">SUAS ABAS</p>
+      <nav class="tabs-nav" aria-label="Pastas">
+        <button id="view-all" class="tabs-nav-button active" type="button" aria-current="page"><span aria-hidden="true">▤</span> Todas <span id="all-count" class="tabs-nav-count">0</span></button>
+        <button id="view-unfiled" class="tabs-nav-button" type="button"><span aria-hidden="true">▫</span> Sem pasta <span id="unfiled-count" class="tabs-nav-count">0</span></button>
+        <div class="tabs-folder-heading"><span>PASTAS</span><button id="create-folder" type="button" aria-label="Criar pasta" title="Criar pasta">+</button></div>
+        <div id="folder-list" class="tabs-folder-list"></div>
+        <button id="view-trash" class="tabs-nav-button" type="button"><span aria-hidden="true">♧</span> Lixeira <span id="trash-count" class="tabs-nav-count">0</span></button>
+      </nav>
+      <a class="back-to-start" href="newtab.html" title="Voltar à nova guia">← Voltar à nova guia</a>
+    </aside>
+
+    <main id="tabs-main" class="tabs-main">
+      <header class="tabs-header">
+        <div><p class="tabs-kicker">FLOWNEO / MISSÕES DE ESTUDO</p><h1 id="view-heading" title="Todos os grupos">Todos os grupos</h1><p id="view-description" title="Crie subgrupos e arraste sites para organizar cada missão.">Crie subgrupos e arraste sites para organizar cada missão.</p></div>
+        <div class="tabs-header-actions"><button id="create-group" class="button button-ghost" type="button" title="Criar grupo">Criar grupo</button><button id="tabs-save" class="button button-primary" type="button" title="Salvar abas">Salvar abas</button></div>
+      </header>
+      <div class="tabs-search-wrap">
+        <label for="tabs-search" class="sr-only">Pesquisar grupos e sites</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="tabs-search" type="search" placeholder="Pesquisar grupos ou sites" autocomplete="off">
+      </div>
+      <div id="tabs-list" class="tabs-list"></div>
+      <div id="tabs-empty" class="tabs-empty" hidden><span aria-hidden="true">▤</span><h2 id="empty-heading" title="Nenhum grupo salvo">Nenhum grupo salvo</h2><p id="empty-description" title="Crie um grupo ou salve suas abas para começar.">Crie um grupo ou salve suas abas para começar.</p></div>
+    </main>
+  </div>
+
+  <dialog id="tabs-save-dialog" class="modal">
+    <form id="tabs-save-form">
+      <div class="modal-top"><h2>Salvar abas abertas</h2><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <p>Salva sites de todas as janelas normais, inclusive abas fixadas. FlowNeo, páginas internas e janelas anônimas ficam de fora. Abas fixadas permanecem abertas ao salvar e fechar.</p>
+      <label for="tabs-session-name">Nome do grupo</label>
+      <input id="tabs-session-name" type="text" maxlength="60" required autocomplete="off">
+      <div class="modal-actions"><button id="tabs-save-keep" class="button button-secondary" type="button" title="Salvar sem fechar">Salvar sem fechar</button><button id="tabs-save-close" class="button button-primary" type="button" title="Salvar e fechar">Salvar e fechar</button></div>
+      <p class="dialog-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="entity-dialog" class="modal">
+    <form id="entity-form">
+      <div class="modal-top"><h2 id="entity-heading" title="Criar grupo">Criar grupo</h2><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <label for="entity-name" title="Nome">Nome</label>
+      <input id="entity-name" type="text" maxlength="60" required autocomplete="off">
+      <div id="entity-note-row" hidden><label for="entity-note" title="Objetivo da missão (opcional)">Objetivo da missão (opcional)</label><textarea id="entity-note" maxlength="280" rows="3"></textarea></div>
+      <div id="entity-folder-row"><label for="entity-folder" title="Pasta">Pasta</label><select id="entity-folder"></select></div>
+      <div class="modal-actions"><button id="entity-submit" class="button button-primary" type="submit" title="Criar grupo">Criar grupo</button></div>
+      <p class="dialog-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="move-link-dialog" class="modal">
+    <form id="move-link-form">
+      <div class="modal-top"><h2>Mover site</h2><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <p id="move-link-label"></p>
+      <label for="move-link-target" title="Grupo de destino">Grupo de destino</label>
+      <select id="move-link-target" required></select>
+      <div id="move-new-group-row" hidden><label for="move-new-group-name" title="Nome do novo grupo">Nome do novo grupo</label><input id="move-new-group-name" type="text" maxlength="60" autocomplete="off"></div>
+      <div class="modal-actions"><button class="button button-primary" type="submit" title="Mover site">Mover site</button></div>
+      <p class="dialog-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="add-link-dialog" class="modal">
+    <form id="add-link-form">
+      <div class="modal-top"><h2 id="add-link-heading" title="Adicionar site ao grupo">Adicionar site ao grupo</h2><button class="icon-button close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <label for="add-link-title" title="Nome do site">Nome do site</label><input id="add-link-title" type="text" maxlength="180" autocomplete="off">
+      <label for="add-link-url" title="Endereço do site">Endereço do site</label><input id="add-link-url" type="text" inputmode="url" placeholder="exemplo.com ou https://exemplo.com" required autocomplete="url" spellcheck="false">
+      <div class="modal-actions"><button class="button button-primary" type="submit" title="Adicionar site">Adicionar site</button></div>
+      <p class="dialog-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+  <div id="tabs-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
